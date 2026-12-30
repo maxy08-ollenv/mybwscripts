@@ -129,7 +129,7 @@ const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const ver = "1.6 Apollo Layer Cake";
 // const build = "1090.ALC21B"; use new build numbering system
 // const build = "ALC27D rc3ollenvm"; use another new build numbering system
-const build = "ARA31";
+const build = "ARA31B";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const didYouKnow = [
@@ -663,26 +663,12 @@ socket.on("fling", (data) => {
     const otherUserFling = otherUserFlings[Math.floor(Math.random() * otherUserFlings.length)];
 sendMsg(otherUserFling);
 });
-/*
-socket.on("delete", (data) => {
-    const otherUserBan = otherUserBans[Math.floor(Math.random() * otherUserBans.length)];
-sendMsg(otherUserBan);
-});
-*/
 socket.on("delete", (data) => {
     if (data && Array.isArray(data.ids) && data.ids.length > 1) {
         const otherUserBan = otherUserBans[Math.floor(Math.random() * otherUserBans.length)];
         sendMsg(otherUserBan);
     }
 });
-function lockAskCreator() {
-  cannotAsk = true;
-  sendMsg(`-azu!ask has been disabled by the creator`);
-}
-function unlockAskCreator() {
-  cannotAsk = false;
-  speak.play(`-azu!ask has been enabled by the creator`);
-}
 thisbot.on("loginFail", (data) => {
 speak.play(`Failed to load AzuriteBOT: ${data.reason}`);
 });
