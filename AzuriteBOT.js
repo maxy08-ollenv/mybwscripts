@@ -127,9 +127,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (HOST ONLY.)`;
 const ver = "1.6 Apollo Layer Cake";
-// const build = "1090.ALC21B"; use new build numbering system
-// const build = "ALC27D rc3ollenvm"; use another new build numbering system
-const build = "ARA31B";
+const build = "ARA32";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const dykStarting = [
