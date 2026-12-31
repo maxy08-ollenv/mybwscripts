@@ -127,7 +127,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (HOST ONLY.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA32B";
+const build = "ARA32C";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const dykStarting = [
@@ -137,6 +137,7 @@ const dykStarting = [
 	        "Did you know:"
 	];
 const didYouKnow = [
+	        'AzuriteBOT has an easter egg in the downloads page. Wanna see it? Go to ffffffrfgjf.neocities.org/assets/azudownloads and click on the text "AzuriteBOT" 5 times.',
 	        "Android Honeycomb is the first version to add Holo UI. The color they used was #6699ff. Android Ice Cream Sandwich later redesigned the Holo UI. Now they used the color #33b5e5.",
             "AzuriteBOT is a fork of NoobieBot?",
 			"BonziWORLD Avalon's UI look like the ones from Windows Vista beta builds (5060-5270), Which is why it's named that?",
