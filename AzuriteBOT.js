@@ -132,6 +132,11 @@ const ver = "1.6 Apollo Layer Cake";
 const build = "ARA31B";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
+const dykStarting = [
+	        "Did you know,",
+	        "Did you know, that",
+            "Random fact:"
+	];
 const didYouKnow = [
             "AzuriteBOT is a fork of NoobieBot?",
 			"BonziWORLD Avalon's UI look like the ones from Windows Vista beta builds (5060-5270), Which is why it's named that?",
@@ -384,8 +389,9 @@ RULES:
     if (text === prefix + "bonzipasta") return botcmd(`triggered`);
     if (text === prefix + "fact") return botcmd(`fact`);
 	if (text === prefix + "fact2") {
+		const startingRFact = dykStarting[Math.floor(Math.random() * dykStarting.length)];
         const randomFact = didYouKnow[Math.floor(Math.random() * didYouKnow.length)];
-        return sendMsg(`Did you know, ${randomFact}`);
+        return sendMsg(`${startingRFact} ${randomFact}`);
     }
 	if (text.startsWith(prefix + "ban ")) {
     if (botUser === hostID) {
