@@ -125,7 +125,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA32E";
+const build = "ARA33";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
@@ -323,7 +323,7 @@ if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         }
     }
     if (text === prefix + "template") {/*placeholder*/}
-    if (text === prefix + "links") {sendMsg("$n$-$n$ffffffrfgjf.neocities.org/dontreadme")}
+    if (text === prefix + "links") {sendMsg("$n$-$n$github.com/maxy08-ollenv/mybwscripts/blob/main/AzuriteBOT.js")}
 	if (text === prefix + "disableorenable") {if(botUser === hostID){
 	lockcmd = !lockcmd;
 	sendMsg(`Commands are now ${lockcmd ? "disabled" : "enabled"}.`);
