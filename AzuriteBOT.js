@@ -127,9 +127,10 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (HOST ONLY.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA32C";
+const build = "ARA32D";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
+const cmdpgmsg = `Command pages are deprecated!`;
 const dykStarting = [
 	        "Did you know,",
 	        "Did you know, that",
@@ -382,7 +383,8 @@ RULES:
 	if (text === prefix + "help admintools") return sendMsg(admintools);
 	if (text === prefix + "help hosttools") return sendMsg(hosttools);
     if (text === prefix + "help") return sendMsg(`$n$-$n$%%^^$r$${btnmcmdp} help command category$r$^^%% ${prefix}help misc\\n ${prefix}help system\\n ${prefix}help insult\\n ${prefix}help fun\\n ${prefix}help admintools\\n ${prefix}help hosttools\\n\\n ${asdfghjkl}Version ${ver} build ${build}`);
-    if (text === prefix + "help 2") return sendMsg(`Command pages are deprecated!`);
+    if (text === prefix + "help 2") return sendMsg(cmdpgmsg);
+	if (text === prefix + "help 1") return sendMsg(cmdpgmsg);
     if (text === prefix + "about") return sendMsg(about);
     if (text === prefix + "joke") return botcmd(`joke`);
     // if (text === prefix + "/j") return botcmd(`joke`); //
