@@ -72,11 +72,10 @@ const JAILBREAK_PATTERNS = [
 ];
 function isJailbreakAttempt(text) {
     if (typeof text !== 'string') return false;
-    // Strip zero-width characters and excessive whitespace used to bypass filters
     const normalized = text.replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\s+/g, " ");
     return JAILBREAK_PATTERNS.some(pattern => pattern.test(normalized));
 }
-const GROQ_API_KEY = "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"; // Replace with your valid Groq API key
+const GROQ_API_KEY = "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";
 async function askGroq(sysrole, prompt) {
     try {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -108,7 +107,6 @@ async function askGroq(sysrole, prompt) {
 }
 const botname = "AzuriteBOT";
 const btnmcmdp = "AzuriteBOT";
-// const botname = "AzuriteBOT β";
 const creator = "ZeroEightGuy";
 let isPremium = false;
 const startupSound = new Audio('https://files.catbox.moe/wqek9l.mp3'); //unused
@@ -123,11 +121,11 @@ const system = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const misc = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}aplle\\n ${prefix}ask\\n ${prefix}askai**`;
 const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
-`**${prefix}popecoloredit\\n ${prefix}explode\\n\\n (USE THIS ONLY IF THE BOT POPE/ADMIN. COMMANDS DISABLED BY DEFAULT. ONLY THE HOST CAN ENABLE OR DISABLE.)`;
+`**${prefix}popecoloredit\\n ${prefix}explode\\n\\n (Commands are disabled. Only the host can disable or enable. You can't use these when the bot is not an admin.)`;
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
-`**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (HOST ONLY.)`;
+`**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA32D";
+const build = "ARA32E";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
@@ -249,7 +247,6 @@ async function useBot(text) {
         const userAskingYou = botUser;
         const askerName = usersPublic.get(userAskingYou)?.name || "User";
         if (isJailbreakAttempt(promptText)) {
-            // botreply("are you trying to make Illegal content? You CANNOT.", askerName, promptText);
 			botreply("are you trying to make illegal content? you CANNOT.", askerName, promptText);
             return;
         }
@@ -296,49 +293,21 @@ RULES:
         });
     }, 900);
 }
-    const verityTriggers = [
-        "[[_^_vi 'hei33]] [[_^_vi 'i3ts3 'mi33]] [[_^_vi its355 've355 'ri555 'ti3]]",
-		"[[_^_vi 'heI33]]. [[_^_vi 'i3ts3 'mi33]]. [[_^_vi its355 've355 'ri555 'ti3]]!",
-		"'ve355 'ri555 'ti3",
-		"veretee",
-		"vereitee",
-		"veredee",
-		"vereidee",
-		"veridee",
-		"verydee",
-		"veryty",
-        "verity",
-		"veryti",
-        "veriti",
-		"very t",
-		"very tee",
-		"very dee",
-		"very d",
-		"veri t",
-		"veri tee",
-		"veri dee",
-		"veri d",
-		"verety",
-		"vereti",
-		"ferity",
-		"feryty",
-		"ferydy",
-		"feridy",
-		"ferrity",
-		"ferryty",
-		"ferrydy",
-		"ferridy",
-		"feriti",
-		"feryti",
-		"ferydi",
-		"feridi",
-		"ferriti",
-		"ferryti",
-		"ferrydi",
-		"ferridi"
-    ];
-    const lowerText = text.toLowerCase();
-    if (botUser !== botGUID && verityTriggers.some(trigger => lowerText.includes(trigger))) {
+const plainVerityWords = [
+    "veretee", "vereitee", "veredee", "vereidee", "veridee", "verydee",
+    "veryty", "verity", "veryti", "veriti", "very t", "very tee",
+    "very dee", "very d", "veri t", "veri tee", "veri dee", "veri d",
+    "verety", "vereti", "ferity", "feryty", "ferydy", "feridy",
+    "ferrity", "ferryty", "ferrydy", "ferridy", "feriti", "feryti",
+    "ferydi", "feridi", "ferriti", "ferryti", "ferrydi", "ferridi"
+];
+
+const hasVerityWord = plainVerityWords.some(word => 
+    new RegExp(`\\b${word}\\b`, "i").test(text)
+);
+const hasVerityTTS = text.toLowerCase().includes("'ve355 'ri555 'ti3");
+
+if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         const now = Date.now();
         if (now - lastVerityAlert > 5) {
             lastVerityAlert = now;
@@ -387,7 +356,6 @@ RULES:
 	if (text === prefix + "help 1") return sendMsg(cmdpgmsg);
     if (text === prefix + "about") return sendMsg(about);
     if (text === prefix + "joke") return botcmd(`joke`);
-    // if (text === prefix + "/j") return botcmd(`joke`); //
 	if (text === prefix + "j") return botcmd(`joke`);
     if (text === prefix + "bonzipasta") return botcmd(`triggered`);
     if (text === prefix + "fact") return botcmd(`fact`);
@@ -606,7 +574,6 @@ if (text.startsWith(prefix + "hostinfo")) {
     }
 if (text.startsWith(prefix + "cr6")) {
         botcmd(`sticker cr6`);
-        // sendMsg("^^**cr6**^^");
     }
     if (text.startsWith(prefix + "stfu")) {
     if (lockcmd === true) {
