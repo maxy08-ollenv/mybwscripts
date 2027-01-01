@@ -95,7 +95,7 @@ const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
 const build = "ARA33G";
-const asdfghjkl = "Release 0.9";
+const asdfghjkl = "Release 0.9 ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
 const dykStarting = [
