@@ -78,7 +78,6 @@ function isJailbreakAttempt(text) {
 const botname = "AzuriteBOT";
 const btnmcmdp = "AzuriteBOT";
 const creator = "ZeroEightGuy";
-let isPremium = false;
 const startupSound = new Audio('https://files.catbox.moe/wqek9l.mp3'); //unused
 function botBlessedAvatar(){botcmd("color blue");botcmd("hat headphones dank scarf")}
 function loadScript(SRC) {const script = document.createElement('script');script.src = SRC;script.async = true;document.body.appendChild(script);}
@@ -95,8 +94,8 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA33F";
-const asdfghjkl = "Release ";
+const build = "ARA33G";
+const asdfghjkl = "Release 0.9";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
 const dykStarting = [
@@ -372,7 +371,6 @@ if (text.startsWith(prefix + "explode")) {
 	return botcmd(`nuke ${filteredExplode}`);
 	}
 }
-  /*  if (text.startsWith(prefix + "why")) return sendMsg(thewhys[Math.floor(Math.random() * thewhys.length)]); */
     if (text === prefix + "france") return botcmd(`france`);
     if (text.startsWith(prefix + "hat")) return botcmd(`hat ${text.substring(prefix.length + 4)}`);
     if (text.startsWith(prefix + "color")) return botcmd(`color ${text.substring(prefix.length + 6)}`);
@@ -450,7 +448,7 @@ if (text.startsWith(prefix + "roast")) {
     }
 /*    if (text === prefix + "github") {
       sendMsg("-github.com/dudeyd/bonziworld-noobiebot");
-    }   leftover */ 
+    }   R.I.P dudeyd */ 
 if (text.startsWith(prefix + "ask ")) {
         if (cannotAsk === true) {
             sendMsg("Asking is currently disabled.")
