@@ -257,7 +257,7 @@ if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         }
     }
     if (text === prefix + "template") {/*placeholder*/}
-    if (text === prefix + "links") {sendMsg(`$n$-$n$github.com/maxy08-ollenv/mybwscripts/blob/main/AzuriteBOT.js\\nffffffrfgjf.neocities.org/dontreadme`)}
+    if (text === prefix + "links") {sendMsg(`$n$-$n$github.com/maxy08-ollenv/mybwscripts/blob/main/AzuriteBOT.js\\n\\nMirror:\\nffffffrfgjf.neocities.org/dontreadme`)}
 	if (text === prefix + "disableorenable") {if(botUser === hostID){
 	lockcmd = !lockcmd;
 	sendMsg(`Commands are now ${lockcmd ? "disabled" : "enabled"}.`);
