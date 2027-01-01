@@ -205,6 +205,7 @@ function botreply(reply, user, usertext) {thisbot.emit("talk", {
                         },
                     })
 }
+async function useBot(text) {
 	if (text === prefix + "ineedmini") {
     sendMsg("hmm... i need mini " + botname.toLowerCase() + " for this");
     setTimeout(() => {
