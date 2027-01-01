@@ -125,7 +125,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA32D";
+const build = "MAIN";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
@@ -293,49 +293,21 @@ RULES:
         });
     }, 900);
 }
-    const verityTriggers = [
-        "[[_^_vi 'hei33]] [[_^_vi 'i3ts3 'mi33]] [[_^_vi its355 've355 'ri555 'ti3]]",
-		"[[_^_vi 'heI33]]. [[_^_vi 'i3ts3 'mi33]]. [[_^_vi its355 've355 'ri555 'ti3]]!",
-		"'ve355 'ri555 'ti3",
-		"veretee",
-		"vereitee",
-		"veredee",
-		"vereidee",
-		"veridee",
-		"verydee",
-		"veryty",
-        "verity",
-		"veryti",
-        "veriti",
-		"very t",
-		"very tee",
-		"very dee",
-		"very d",
-		"veri t",
-		"veri tee",
-		"veri dee",
-		"veri d",
-		"verety",
-		"vereti",
-		"ferity",
-		"feryty",
-		"ferydy",
-		"feridy",
-		"ferrity",
-		"ferryty",
-		"ferrydy",
-		"ferridy",
-		"feriti",
-		"feryti",
-		"ferydi",
-		"feridi",
-		"ferriti",
-		"ferryti",
-		"ferrydi",
-		"ferridi"
-    ];
-    const lowerText = text.toLowerCase();
-    if (botUser !== botGUID && verityTriggers.some(trigger => lowerText.includes(trigger))) {
+const plainVerityWords = [
+    "veretee", "vereitee", "veredee", "vereidee", "veridee", "verydee",
+    "veryty", "verity", "veryti", "veriti", "very t", "very tee",
+    "very dee", "very d", "veri t", "veri tee", "veri dee", "veri d",
+    "verety", "vereti", "ferity", "feryty", "ferydy", "feridy",
+    "ferrity", "ferryty", "ferrydy", "ferridy", "feriti", "feryti",
+    "ferydi", "feridi", "ferriti", "ferryti", "ferrydi", "ferridi"
+];
+
+const hasVerityWord = plainVerityWords.some(word => 
+    new RegExp(`\\b${word}\\b`, "i").test(text)
+);
+const hasVerityTTS = text.toLowerCase().includes("'ve355 'ri555 'ti3");
+
+if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         const now = Date.now();
         if (now - lastVerityAlert > 5) {
             lastVerityAlert = now;
