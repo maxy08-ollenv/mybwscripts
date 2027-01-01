@@ -26,7 +26,7 @@ const prefix = "azu!";
 // Block offensive and bad words.
 const WORD_FILTER = {
     enabled: true,
-    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip"],
+    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip", "67", "6 7", "sixty seven", "six seven"],
     replacement: "Fuck off with your attempts."
 };
 function replaceFilteredWords(text) {
@@ -95,7 +95,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA33C";
+const build = "ARA33D";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
@@ -144,6 +144,21 @@ const otherUserNukes = [
             "R.I.P.",
             "rest in peace",
             "[[kabum]]! That bonzi did a [[bum bum]]"
+        ];
+const otherUserEkuns = [
+            "[[mub mub]]",
+			"[[mub mub]]!",
+            ".iznob taht seog erehT !MALBaK",
+            "MOOBaK! That bonzi did a reverse boom boom!",
+			"Can anyone explain this? Why nuke was reversed?.",
+			"HE JUST DID A MOOB MOOB!",
+            "[[mubak]]",
+            "[[mubak]]! That bonzi did a [[mub mub]]",
+	        "Good riddance.",
+            "Bye bye!",
+	        "Someone has died.",
+	        "R.I.P.",
+            "rest in peace"
         ];
 const otherUserFlings = [
             "FLING! There goes that bonzi.",
@@ -568,6 +583,10 @@ socket.on("nuked", () => { sendMsg(nukeline) }); */
 socket.on("nuke", (data) => {
     const otherUserNuke = otherUserNukes[Math.floor(Math.random() * otherUserNukes.length)];
 sendMsg(otherUserNuke);
+});
+socket.on("ekun", (data) => {
+    const otherUserEkun = otherUserEkuns[Math.floor(Math.random() * otherUserEkuns.length)];
+sendMsg(otherUserEkun);
 });
 socket.on("fling", (data) => {
     const otherUserFling = otherUserFlings[Math.floor(Math.random() * otherUserFlings.length)];
