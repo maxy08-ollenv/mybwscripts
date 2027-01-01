@@ -26,7 +26,7 @@ const prefix = "azu!";
 // Block offensive and bad words.
 const WORD_FILTER = {
     enabled: true,
-    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip", "67", "6 7", "sixty seven", "six seven"],
+    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip", "67", "6 7", "sixty seven", "six seven", " six t [['se]] ven", "[['sIkstI 'se:ven", "[['sIkstI 'sE:ven", "[['sIkstI 'sE:vEn", "[['sIkstI 'sE:v@n"],
     replacement: "Fuck off with your attempts."
 };
 function replaceFilteredWords(text) {
