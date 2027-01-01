@@ -26,7 +26,7 @@ const prefix = "azu!";
 // Block offensive and bad words.
 const WORD_FILTER = {
     enabled: true,
-    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip", "67", "6 7", "sixty seven", "six seven", " six t [['se]] ven", "[['sIkstI 'se:ven", "[['sIkstI 'sE:ven", "[['sIkstI 'sE:vEn", "[['sIkstI 'sE:v@n"],
+    words: ["nigr", "nige", "nighr", "nigher", "nigha", "nigger", "nigga", "nigker", "nigka", "nickgurr", "nigur", "niga", "irape", "iraipe", "iraip", "67", "6 7", "sixty seven", "six seven", " six t [['se]] ven", "[['sIkstI 'se:ven", "[['sIkstI 'sE:ven", "[['sIkstI 'sE:vEn", "[['sIkstI 'sE:v@n", "i suck cocks", "jew", "cocks"],
     replacement: "Fuck off with your attempts."
 };
 function replaceFilteredWords(text) {
@@ -95,7 +95,7 @@ const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA33E";
+const build = "ARA33D";
 const asdfghjkl = "Release ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
