@@ -92,10 +92,10 @@ const misc = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 const admintools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
 `**${prefix}popecoloredit\\n ${prefix}explode\\n\\n (Commands are disabled. Only the host can disable or enable. You can't use these when the bot is not an admin.)`;
 const hosttools = `$n$-$n$^^%%$r$${botname} commands$r$%%^^ \n` +
-`**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n\\n (Host only.)`;
+`**${prefix}disableorenable\\n ${prefix}disableorenable pope\\n ${prefix}disableorenable greet\\n ${prefix}disableorenable ask\\n ${prefix}ban\\n ${prefix}leave\\n\\n (Host only.)`;
 const ver = "1.6 Apollo Layer Cake";
-const build = "ARA33G";
-const asdfghjkl = "Release 0.9 ";
+const build = "ARA34";
+const asdfghjkl = "Release 0.9.1 ";
 const about = `$n$-$n$^^!abss!AzuriteBOT!abss!^^\\n${asdfghjkl}\\n\\nVersion ${ver} build ${build}\\nCreated by ${creator}.`;
 const cmdpgmsg = `Command pages are deprecated!`;
 const dykStarting = [
@@ -312,12 +312,11 @@ if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         const randomFact = didYouKnow[Math.floor(Math.random() * didYouKnow.length)];
         return sendMsg(`${startingRFact} ${randomFact}`);
     }
-	if (text.startsWith(prefix + "ban ")) {
+if (text.startsWith(prefix + "ban ")) {
     if (botUser === hostID) {
-        const targetGuid = text.substring(prefix.length + 4).trim();
+        const targetGuid = text.slice((prefix + "ban ").length).trim();
         if (!targetGuid) return sendMsg("Please provide a GUID to ban.");
         if (targetGuid === hostID || targetGuid === botGUID) return sendMsg("You cannot ban the host or the bot.");
-
         bannedUsers.add(targetGuid);
         const targetName = usersPublic.get(targetGuid)?.name || targetGuid;
         sendMsg(`${replaceFilteredWords(targetName)} has been banned from using ${botname}.`);
@@ -325,14 +324,13 @@ if (botUser !== botGUID && (hasVerityWord || hasVerityTTS)) {
         sendMsg("Host only.");
     }
 }
-
 if (text.startsWith(prefix + "unban ")) {
     if (botUser === hostID) {
-        const targetGuid = text.substring(prefix.length + 6).trim();
+        const targetGuid = text.slice((prefix + "unban ").length).trim();
         if (!targetGuid) return sendMsg("Please provide a GUID to unban.");
-
-        if (bannedUsers.delete(targetGuid)) {
-            const targetName = usersPublic.get(targetGuid)?.name || targetGuid;
+        const matchedGuid = [...bannedUsers].find(id => id.toLowerCase() === targetGuid.toLowerCase());
+        if (matchedGuid && bannedUsers.delete(matchedGuid)) {
+            const targetName = usersPublic.get(matchedGuid)?.name || matchedGuid;
             sendMsg(`${replaceFilteredWords(targetName)} has been unbanned.`);
         } else {
             sendMsg("That GUID is not banned.");
@@ -496,10 +494,19 @@ socket.emit("login", {name: login_name.value,room: text.substring(prefix.length 
 }, 400);
         }
         if (botUser !== me) {
-        sendMsg("host only");    
-        }
+        sendMsg("Host only.");    
     }
-	
+}
+if (text === prefix + "leave") {
+    if (botUser === hostID) {
+        sendMsg("Bye.");
+        setTimeout(() => {
+            thisbot.disconnect();
+        }, 500);
+    } else {
+        sendMsg("Host only.");
+    }
+}
 if (text.startsWith(prefix + "asshole")) {
     if (botCannotAsshole === true) {
         sendMsg("Command disabled.");
